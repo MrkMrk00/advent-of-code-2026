@@ -41,16 +41,12 @@
 
 (def input (slurp "inputs/01.txt"))
 
-(println "===")
 (println "Solution 1:")
-
 (println (solve order-by-func-01 test-input))
-(println "===")
 (println (solve order-by-func-01 input))
 
-(println "===")
-(println "Solution 2:")
+(println)
 
+(println "Solution 2:")
 (println (solve order-by-func-02 test-input))
-(println "===")
 (println (solve order-by-func-02 input))
