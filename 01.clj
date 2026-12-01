@@ -22,31 +22,24 @@
 43
 76")
 
+(defn parse-input [raw-input]
+  (->> raw-input str/split-lines (map parse-long)))
 
-(defn solve [order-by-func input]
-  (let [numbers (->>
-                  (str/split-lines input)
-                  (map Integer/parseInt))
-        reducer (fn [occurences number] (assoc occurences number (inc (occurences number 0))))]
-    (->>
-      (reduce reducer {} numbers)
-      seq
-      (sort-by order-by-func)
-      (take 3)
-      (map first)
-      (reduce *))))
-
-(defn order-by-func-01 [key-value-pair] (- (second key-value-pair)))
-(defn order-by-func-02 [key-value-pair] (second key-value-pair))
+(defn solve [input op]
+  (->> (frequencies input)
+       (sort-by val op)
+       (take 3)
+       (map key)
+       (reduce *)))
 
 (def input (slurp "inputs/01.txt"))
 
 (println "Solution 1:")
-(println (solve order-by-func-01 test-input))
-(println (solve order-by-func-01 input))
+(println (solve (parse-input test-input) >))
+(println (solve (parse-input input) >))
 
 (println)
 
 (println "Solution 2:")
-(println (solve order-by-func-02 test-input))
-(println (solve order-by-func-02 input))
+(println (solve (parse-input test-input) <))
+(println (solve (parse-input input) <))
